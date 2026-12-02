@@ -47,7 +47,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          2.6.1
-Release:          12.1%{?dist}
+Release:          12.2%{?dist}
 License:          GPL-3.0-or-later WITH GPL-3.0-389-ds-base-exception AND (0BSD OR Apache-2.0 OR MIT) AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR LGPL-2.1-or-later OR MIT) AND (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0) AND Unicode-3.0 AND (MIT OR Unlicense) AND Apache-2.0 AND MIT AND MPL-2.0 AND Zlib
 URL:              https://www.port389.org
 Conflicts:        selinux-policy-base < 3.9.8
@@ -312,6 +312,12 @@ Patch6: 389-ds-base-2.6.1-CVE-2026-76560.patch
 Patch7: 389-ds-base-2.6.1-CVE-2026-11770-2.patch
 # CVE-2026-11610, CVE-2026-11770, CVE-2026-15722, CVE-2026-18922, CVE-2026-76560 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/fefbfcb3b1e88150fe13e41d7dc640e6f6c0a79c/SOURCES/0049-Security-Advisory-Heap-Buffer-Overflow-in-sasl_io_re.patch (relative to the source it omits `+from lib389.utils import check_asan_report`; `+ assert not check_asan_report(inst, 'heap-buffer-overflow'), "Heap-buffer-overflow found `)
 Patch8: 389-ds-base-2.6.1-CVE-2026-11610.patch
+# CVE-2026-18453 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/43442e100fada1b73ec2787aac57cae2e5d62283/SOURCES/0057-Security-fix-for-CVE-2026-18453.patch (context lines adapted to the target tree)
+Patch9: 389-ds-base-2.6.1-CVE-2026-18453.patch
+# CVE-2026-18355 — upstream backport
+Patch10: 389-ds-base-2.6.1-CVE-2026-18355.patch
+# CVE-2026-9064 — upstream backport
+Patch11: 389-ds-base-2.6.1-CVE-2026-9064.patch
 
 Patch:            0001-Issue-6468-Fix-building-for-older-versions-of-Python.patch
 Patch:            0002-Issue-6489-After-log-rotation-refresh-the-FD-pointer.patch
@@ -828,6 +834,11 @@ exit 0
 %endif
 
 %changelog
+* Sat Nov 14 2026 pmp <packager@ciq.com> - 2.6.1-12.2
+- Fix CVE-2026-18453
+- Fix CVE-2026-18355
+- Fix CVE-2026-9064
+
 * Tue Sep 08 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.6.1-12.1
 - Fix CVE-2025-14905
 - Fix CVE-2026-11774
