@@ -47,7 +47,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          2.2.4
-Release:          6.1%{?dist}
+Release:          6.2%{?dist}
 License:          GPLv3+ and (ASL 2.0 or MIT)
 URL:              https://www.port389.org
 Conflicts:        selinux-policy-base < 3.9.8
@@ -299,6 +299,10 @@ Patch01:          0001-Update-cargo-toml-file
 Patch02:          0002-CVE-2024-2199.patch
 Patch03:          0003-CVE-2024-3657.patch
 Patch04:          0001-Security-fix-for-CVE-2026-18922.patch
+# CVE-2026-115422 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0043-Security-fix-for-CVE-2026-115422.patch
+Patch5: 389-ds-base-2.2.4-CVE-2026-115422_p1.patch
+# CVE-2026-115422 - adapted from gitlab.com: https://gitlab.com/ctrl-iq/linux/rocky/lts/src/389-ds-base/-/raw/automation-2026-12-11-122630-lts96-9/SOURCES/389-ds-base-2.6.1-CVE-2026-115422_p2.patch (context lines adapted to the target tree)
+Patch6: 389-ds-base-2.2.4-CVE-2026-115422_p2.patch
 
 %description
 389 Directory Server is an LDAPv3 compliant server.  The base package includes
@@ -738,6 +742,9 @@ exit 0
 %endif
 
 %changelog
+* Sat Dec 12 2026 pmp <packager@ciq.com> - 2.2.4-6.2
+- Fix CVE-2026-115422
+
 * Thu Sep 17 2026 Leandro (Leo) Dorileo <ldorileo@ciq.com> - 2.2.4-6.1
 - Fix CVE-2026-18922
 
