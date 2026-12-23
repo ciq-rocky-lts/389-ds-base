@@ -47,7 +47,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          2.2.4
-Release:          6.2%{?dist}
+Release:          6.3%{?dist}
 License:          GPLv3+ and (ASL 2.0 or MIT)
 URL:              https://www.port389.org
 Conflicts:        selinux-policy-base < 3.9.8
@@ -303,6 +303,20 @@ Patch04:          0001-Security-fix-for-CVE-2026-18922.patch
 Patch5: 389-ds-base-2.2.4-CVE-2026-115422_p1.patch
 # CVE-2026-115422 - adapted from gitlab.com: https://gitlab.com/ctrl-iq/linux/rocky/lts/src/389-ds-base/-/raw/automation-2026-12-11-122630-lts96-9/SOURCES/389-ds-base-2.6.1-CVE-2026-115422_p2.patch (context lines adapted to the target tree)
 Patch6: 389-ds-base-2.2.4-CVE-2026-115422_p2.patch
+# CVE-2025-14905 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/389-ds-base/-/raw/c10s/SOURCES/0063-Security-fix-for-CVE-2025-14905.patch
+Patch7: 389-ds-base-2.2.4-CVE-2025-14905.patch
+# CVE-2026-11774 - from Rocky Linux: https://dl.rockylinux.org/vault/rocky/9.8/AppStream/source/tree/Packages/3/389-ds-base-2.8.0-8.el9_8.src.rpm
+Patch8: 389-ds-base-2.2.4-CVE-2026-11774.patch
+# CVE-2026-15722 - from Rocky Linux: https://dl.rockylinux.org/vault/rocky/9.8/AppStream/source/tree/Packages/3/389-ds-base-2.8.0-9.el9_8.src.rpm
+Patch9: 389-ds-base-2.2.4-CVE-2026-15722.patch
+# CVE-2026-76560 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0027-Security-fix-for-CVE-2026-76560.patch (regression test fixture import backported from test389.topologies to the 2.2.4 lib389.topologies layout)
+Patch10: 389-ds-base-2.2.4-CVE-2026-76560.patch
+# CVE-2026-118469 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0046-Security-fix-for-CVE-2026-118469.patch (regression test fixture import backported from test389.topologies to the 2.2.4 lib389.topologies layout)
+Patch11: 389-ds-base-2.2.4-CVE-2026-118469.patch
+# CVE-2026-118472 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0045-Security-fix-for-CVE-2026-118472.patch
+Patch12: 389-ds-base-2.2.4-CVE-2026-118472.patch
+# CVE-2026-119584 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0049-Security-fix-for-CVE-2026-119584.patch (regression test fixture import backported from test389.topologies to the 2.2.4 lib389.topologies layout)
+Patch13: 389-ds-base-2.2.4-CVE-2026-119584.patch
 
 %description
 389 Directory Server is an LDAPv3 compliant server.  The base package includes
@@ -742,6 +756,15 @@ exit 0
 %endif
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 2.2.4-6.3
+- Fix CVE-2025-14905
+- Fix CVE-2026-11774
+- Fix CVE-2026-15722
+- Fix CVE-2026-76560
+- Fix CVE-2026-118469
+- Fix CVE-2026-118472
+- Fix CVE-2026-119584
+
 * Sat Dec 12 2026 pmp <packager@ciq.com> - 2.2.4-6.2
 - Fix CVE-2026-115422
 
