@@ -47,7 +47,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          2.6.1
-Release:          12.2%{?dist}
+Release:          12.3%{?dist}
 License:          GPL-3.0-or-later WITH GPL-3.0-389-ds-base-exception AND (0BSD OR Apache-2.0 OR MIT) AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR LGPL-2.1-or-later OR MIT) AND (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0) AND Unicode-3.0 AND (MIT OR Unlicense) AND Apache-2.0 AND MIT AND MPL-2.0 AND Zlib
 URL:              https://www.port389.org
 Conflicts:        selinux-policy-base < 3.9.8
@@ -318,6 +318,24 @@ Patch9: 389-ds-base-2.6.1-CVE-2026-18453.patch
 Patch10: 389-ds-base-2.6.1-CVE-2026-18355.patch
 # CVE-2026-9064 — upstream backport
 Patch11: 389-ds-base-2.6.1-CVE-2026-9064.patch
+# CVE-2026-115422 - adapted from Rocky Linux patch (topology import for 2.6.1 layout): https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0043-Security-fix-for-CVE-2026-115422.patch
+Patch12: 389-ds-base-2.6.1-CVE-2026-115422_p1.patch
+# CVE-2026-115422 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0044-Security-fix-for-CVE-2026-115422.patch (context lines adapted to the target tree)
+Patch13: 389-ds-base-2.6.1-CVE-2026-115422_p2.patch
+# CVE-2026-86344 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0051-Issue-7919-CVE-2026-86344-Fix-worker-pool-exhaustion.patch (relative to the source the new regression test imports topology_st from lib389.topologies, the fixture package in 389-ds-base 2.6.1, instead of test389.topologies)
+Patch14: 389-ds-base-2.6.1-CVE-2026-86344.patch
+# CVE-2026-86345 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0050-Issue-7921-Fix-StartTLS-plaintext-buffer-handling-79.patch (relative to the source the new regression test imports topology_st from lib389.topologies, the fixture package in 389-ds-base 2.6.1, instead of test389.topologies)
+Patch15: 389-ds-base-2.6.1-CVE-2026-86345.patch
+# CVE-2026-118469 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0046-Security-fix-for-CVE-2026-118469.patch
+Patch16: 389-ds-base-2.6.1-CVE-2026-118469.patch
+# CVE-2026-118472 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0045-Security-fix-for-CVE-2026-118472.patch
+Patch17: 389-ds-base-2.6.1-CVE-2026-118472.patch
+# CVE-2026-119584 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0049-Security-fix-for-CVE-2026-119584.patch
+Patch18: 389-ds-base-2.6.1-CVE-2026-119584.patch
+# CVE-2026-86344 follow-up - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/389-ds-base/-/raw/r9/SOURCES/0052-Issue-7919-Coordinate-PDU-writer-handoff-and-buffere.patch (upstream 389-ds-base Issue 7919 follow-up, applies after Patch14)
+Patch19: 389-ds-base-2.6.1-CVE-2026-86344-handoff.patch
+# CVE-2026-115422 follow-up - a CIQ-authored downstream guard that intentionally differs from the Rocky Linux CVE-2026-115422 patch https://git.rockylinux.org/staging/src-rhel/rpms/389-ds-base/-/raw/c9/SOURCES/0043-Security-fix-for-CVE-2026-115422.patch (byte-identical to the r9 0043 declared for Patch12): the Rocky source carries no `high = current` line at all - its only vlv.c change is the vlv_filter_candidates access check - and the 2.6.1 release tarball ships `high = current - 1;` unguarded at vlv.c:1760, so this patch keeps the reverse-order VLV byValue bound at zero, a guard no upstream or Rocky patch carries; applies after Patch13
+Patch20: 389-ds-base-2.6.1-CVE-2026-115422-vlv-wrap.patch
 
 Patch:            0001-Issue-6468-Fix-building-for-older-versions-of-Python.patch
 Patch:            0002-Issue-6489-After-log-rotation-refresh-the-FD-pointer.patch
@@ -834,6 +852,14 @@ exit 0
 %endif
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 2.6.1-12.3
+- Fix CVE-2026-115422
+- Fix CVE-2026-86344
+- Fix CVE-2026-86345
+- Fix CVE-2026-118469
+- Fix CVE-2026-118472
+- Fix CVE-2026-119584
+
 * Sat Nov 14 2026 pmp <packager@ciq.com> - 2.6.1-12.2
 - Fix CVE-2026-18453
 - Fix CVE-2026-18355
